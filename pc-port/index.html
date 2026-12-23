@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>PC-PORT</title>
+<meta name="claude:search" content="PC-PORT 3D-шутер на арене: четыре локации со своими монстрами и боссами. Десятки видов оружия и ножей, скины клинков, десять коллекционных сетов, анимированные руки, неон, осмотр оружия и прицеливание. Тач-управление, три вида камеры.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&family=Russo+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<section id="lobby" data-screen="home">
+  <header class="lb-top" id="lbTop">
+    <button type="button" class="logo" data-go="home">PC-PORT</button>
+    <nav id="nav">
+      <button type="button" data-go="play">Играть</button>
+      <button type="button" data-go="loadout">Снаряжение</button>
+      <button type="button" data-go="shop">Магазин</button>
+      <button type="button" data-go="settings" aria-label="Настройки">⚙</button>
+    </nav>
+    <div class="coins" id="coins">0 ◉</div>
+  </header>
+  <div id="screen"></div>
+  <button type="button" id="btnLook" hidden>Осмотреть</button>
+  <div id="inspect" hidden>
+    <div class="ins-head"><h2 id="insName"></h2><p>Крути пальцем</p></div>
+    <div class="ins-foot"><div id="insTabs"></div><button type="button" id="insClose">Закрыть</button></div>
+  </div>
+</section>
+
+<section id="hud" hidden>
+  <div id="touch"></div>
+  <div class="stick-hint"></div>
+  <div id="stick"><b></b></div>
+  <div id="vig"></div>
+  <div class="hud-tl">
+    <div class="hp-t"><span>HP</span><span id="hpn">100</span></div>
+    <div class="hpbar"><b id="hpb"></b></div>
+  </div>
+  <div class="hud-tc">
+    <div class="wv" id="wv">ВОЛНА 1</div>
+    <div class="sc" id="sc">0</div>
+    <div class="left" id="left"></div>
+  </div>
+  <div class="hud-tr">
+    <div class="coins" id="coins2">0 ◉</div>
+    <button id="btnPause" type="button" aria-label="Пауза">II</button>
+  </div>
+  <div id="slots"></div>
+  <div class="xh"><i></i><i></i><i></i><i></i><i></i></div>
+  <div id="hitm"></div>
+  <div id="banner"></div>
+  <div id="rl"><b></b></div>
+<div id="pcHelp">WASD — движение · мышь — обзор · ЛКМ — огонь · ПКМ / E — прицел · Space — прыжок · R — перезарядка · G — граната · V — вид · 1–3 — оружие · F — осмотр · Esc — пауза</div>
+  <canvas id="radar" width="96" height="96"></canvas>
+  <button class="btn" id="btnView" type="button">3 ЛИЦО</button>
+  <button class="btn" id="btnNade" type="button"><span id="nn">3</span><small>ГРАНАТА</small></button>
+  <button class="btn" id="btnZoom" type="button">ПРИЦЕЛ</button>
+  <button class="btn" id="btnInspect" type="button">ОСМОТР</button>
+  <button class="btn" id="btnJump" type="button">ПРЫЖОК</button>
+  <button class="btn" id="btnReload" type="button">ЗАРЯД</button>
+  <button class="btn" id="btnFire" type="button"><span id="ammo">12</span><small>ОГОНЬ</small></button>
+</section>
+
+<section id="ov" hidden></section>
+<section id="fail" hidden>
+  <div class="card">
+    <h2 class="bad">Нет 3D</h2>
+    <p id="failMsg">Не удалось запустить 3D-движок. Проверьте интернет и откройте страницу снова.</p>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/models.js"></script>
+<script src="js/sets.js"></script>
+<script src="js/sets2.js"></script>
+<script src="js/guns.js"></script>
+<script src="js/hands.js"></script>
+<script src="js/heroes.js"></script>
+<script src="js/enemies.js"></script>
+<script src="js/world.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
